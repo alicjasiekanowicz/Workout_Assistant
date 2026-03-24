@@ -42,7 +42,7 @@ Always be supportive, realistic, and prioritize user safety. If asked about medi
     def get_conversation_history(self, chat_session):
         """Get formatted conversation history for API"""
         messages = ChatMessage.objects.filter(
-            user=chat_session.user
+            session=chat_session
         ).order_by('created_at')[-10:]  # Last 10 messages for context
         
         formatted_messages = []
@@ -77,6 +77,7 @@ Always be supportive, realistic, and prioritize user safety. If asked about medi
             # Store user message
             user_msg = ChatMessage.objects.create(
                 user=user,
+                session=chat_session,
                 message_type='user',
                 content=message_text
             )
@@ -106,6 +107,7 @@ Always be supportive, realistic, and prioritize user safety. If asked about medi
             # Store AI response
             ai_msg = ChatMessage.objects.create(
                 user=user,
+                session=chat_session,
                 message_type='ai',
                 content=ai_response,
                 tokens_used=tokens_used
