@@ -141,4 +141,4 @@ REST_FRAMEWORK = {
 
 # OpenAI Configuration
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
-OPENAI_MODEL = 'gpt-3.5-turbo'  # or 'gpt-4' if you have access
+OPENAI_MODEL = "gpt-4o-mini"

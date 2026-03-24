@@ -1,4 +1,4 @@
-import openai
+from openai import OpenAI
 from django.conf import settings
 from core.models import ChatMessage, ChatSession
 
@@ -7,7 +7,7 @@ class WorkoutAIService:
     """Service for handling AI chat interactions about workouts"""
     
     def __init__(self):
-        openai.api_key = settings.OPENAI_API_KEY
+        self.client = OpenAI(api_key=settings.OPENAI_API_KEY)
         self.model = settings.OPENAI_MODEL
     
     def get_system_prompt(self, user):
@@ -92,16 +92,16 @@ Always be supportive, realistic, and prioritize user safety. If asked about medi
             ]
             
             # Call OpenAI API
-            response = openai.ChatCompletion.create(
+            response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
                 temperature=0.7,
-                max_tokens=500
+                max_tokens=500,
             )
             
             # Extract response
-            ai_response = response['choices'][0]['message']['content']
-            tokens_used = response['usage']['total_tokens']
+            ai_response = response.choices[0].message.content
+            tokens_used = response.usage.total_tokens if response.usage else 0
             
             # Store AI response
             ai_msg = ChatMessage.objects.create(

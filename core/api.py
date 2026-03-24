@@ -117,8 +117,8 @@ def user_profile(request):
     Headers: Authorization: Token YOUR_TOKEN_HERE
     """
     user = request.user
-    profile = user.profile
-    points = user.points
+    profile, _ = UserProfile.objects.get_or_create(user=user)
+    points, _ = UserPoints.objects.get_or_create(user=user)
 
     return Response({
         'id': user.id,

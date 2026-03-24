@@ -126,6 +126,7 @@ class PointTransaction(models.Model):
 class ChatMessage(models.Model):
     """Store conversation history with AI"""
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='chat_messages')
+    session = models.ForeignKey('ChatSession', null=True, blank=True, on_delete=models.CASCADE, related_name='messages')
     message_type = models.CharField(
         max_length=20,
         choices=[
